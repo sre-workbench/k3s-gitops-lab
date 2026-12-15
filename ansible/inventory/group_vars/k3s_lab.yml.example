@@ -1,0 +1,7 @@
+---
+# Copy to k3s_lab.yml (git-ignored) and fill in the real values.
+ssh_allow_users:
+  - adminuser
+# k3s pod and service ranges (documentation placeholders; real values go in k3s_lab.yml)
+k3s_pod_cidr: 198.51.100.0/24
+k3s_service_cidr: 203.0.113.0/24

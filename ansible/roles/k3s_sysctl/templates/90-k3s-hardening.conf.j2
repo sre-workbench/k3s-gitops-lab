@@ -1,0 +1,4 @@
+# Managed by Ansible (role k3s_sysctl) - local edits will be overwritten
+{% for key, value in k3s_sysctl_settings.items() %}
+{{ key }}={{ value }}
+{% endfor %}

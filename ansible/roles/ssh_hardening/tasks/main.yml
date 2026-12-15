@@ -1,0 +1,16 @@
+---
+- name: Refuse to run without an allowed-users list (an empty list would allow every account)
+  ansible.builtin.assert:
+    that:
+      - ssh_allow_users | length > 0
+    fail_msg: "ssh_allow_users is empty - set it in inventory/group_vars (git-ignored)"
+
+- name: Install the sshd hardening drop-in
+  ansible.builtin.template:
+    src: 00-hardening.conf.j2
+    dest: /etc/ssh/sshd_config.d/00-hardening.conf
+    owner: root
+    group: root
+    mode: "0644"
+    validate: /usr/sbin/sshd -t -f %s
+  notify: Reload sshd

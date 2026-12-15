@@ -1,0 +1,8 @@
+---
+# Kernel settings that k3s requires when "protect-kernel-defaults: true" is set.
+# If these differ from what the kubelet expects, k3s refuses to start - change with care.
+k3s_sysctl_settings:
+  vm.panic_on_oom: 0
+  vm.overcommit_memory: 1
+  kernel.panic: 10
+  kernel.panic_on_oops: 1

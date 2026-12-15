@@ -1,0 +1,36 @@
+# kubernetes access
+.kube/
+*.kubeconfig
+kubeconfig*
+# old copies and backups
+*.yaml.old
+*.bak
+*.orig
+# opentofu / terraform state and real values
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+# secrets and keys (only *.sops.yaml encrypted files may be committed)
+.env
+*.pem
+*.key
+keys.txt
+*.agekey
+*.dec.yaml
+*.dec
+# ansible
+.ansible/
+*.retry
+vault-pass*
+# editors and OS
+.vscode/
+.idea/
+.DS_Store
+*.tfplan
+
+# ansible: real per-host values stay local (only *.example files are tracked)
+ansible/inventory/group_vars/*.yml
+ansible/inventory/host_vars/

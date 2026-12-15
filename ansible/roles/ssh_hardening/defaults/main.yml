@@ -1,0 +1,5 @@
+---
+# Users allowed to log in over SSH. No default on purpose: set it in group_vars.
+ssh_allow_users: []
+# SSH port forwarding (ssh -L). Off by default; enable per host that needs tunnels.
+ssh_allow_tcp_forwarding: false

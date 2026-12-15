@@ -1,0 +1,6 @@
+creation_rules:
+  - path_regex: infra/tofu/.*\.sops\.(env|ya?ml)$
+    age: age1knas7g4za7dxfeardvw8ks7gn8tvuqhr4adakvv7d82c3m9eyd0s5sxrqx
+  - path_regex: .*\.sops\.ya?ml$
+    encrypted_regex: ^(data|stringData)$
+    age: age1knas7g4za7dxfeardvw8ks7gn8tvuqhr4adakvv7d82c3m9eyd0s5sxrqx,age1c6t7k4jdmwphjkxeyjrsrcqkkvdsee9y6n36pcykecz99p5phc8qky6r9h

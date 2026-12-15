@@ -1,0 +1,9 @@
+---
+- name: Install the k3s kernel settings
+  ansible.builtin.template:
+    src: 90-k3s-hardening.conf.j2
+    dest: /etc/sysctl.d/90-k3s-hardening.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Load k3s sysctl settings

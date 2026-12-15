@@ -1,0 +1,63 @@
+---
+- name: Refuse to run without the k3s network ranges
+  ansible.builtin.assert:
+    that:
+      - k3s_pod_cidr | length > 0
+      - k3s_service_cidr | length > 0
+    fail_msg: "k3s_pod_cidr / k3s_service_cidr are empty - set them in inventory/group_vars (git-ignored)"
+
+- name: Make sure ufw is installed
+  ansible.builtin.apt:
+    name: ufw
+    state: present
+
+- name: Default policy for incoming traffic
+  community.general.ufw:
+    default: deny
+    direction: incoming
+
+- name: Default policy for outgoing traffic
+  community.general.ufw:
+    default: allow
+    direction: outgoing
+
+- name: Default policy for routed traffic
+  community.general.ufw:
+    default: deny
+    direction: routed
+
+- name: Firewall logging level
+  community.general.ufw:
+    logging: low
+
+- name: Allow SSH
+  community.general.ufw:
+    rule: allow
+    port: "22"
+    proto: tcp
+    from_ip: "{{ ufw_ssh_from }}"
+    comment: ssh
+
+- name: Allow the k3s API
+  community.general.ufw:
+    rule: allow
+    port: "6443"
+    proto: tcp
+    from_ip: "{{ ufw_api_from }}"
+    comment: k3s-api
+
+- name: Allow the k3s pod network
+  community.general.ufw:
+    rule: allow
+    from_ip: "{{ k3s_pod_cidr }}"
+    comment: k3s-pods
+
+- name: Allow the k3s service network
+  community.general.ufw:
+    rule: allow
+    from_ip: "{{ k3s_service_cidr }}"
+    comment: k3s-services
+
+- name: Keep the firewall enabled
+  community.general.ufw:
+    state: enabled

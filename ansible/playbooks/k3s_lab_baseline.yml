@@ -1,0 +1,10 @@
+---
+- name: Baseline hardening for k3s-lab
+  hosts: k3s_lab
+  become: true
+  roles:
+    - ssh_hardening
+    - k3s_sysctl
+    - ufw_k3s
+    - apt_updates
+    - resolved_hardening

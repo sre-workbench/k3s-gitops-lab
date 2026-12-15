@@ -1,0 +1,4 @@
+---
+- name: Load k3s sysctl settings
+  ansible.builtin.command: /usr/sbin/sysctl -p /etc/sysctl.d/90-k3s-hardening.conf
+  changed_when: true

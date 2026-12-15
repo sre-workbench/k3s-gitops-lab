@@ -1,0 +1,12 @@
+# Managed by Ansible (role ssh_hardening) - local edits will be overwritten
+PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+AllowUsers {{ ssh_allow_users | join(' ') }}
+X11Forwarding no
+MaxAuthTries 3
+LoginGraceTime 20
+ClientAliveInterval 300
+ClientAliveCountMax 2
+AllowTcpForwarding {{ 'yes' if ssh_allow_tcp_forwarding else 'no' }}

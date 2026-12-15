@@ -1,0 +1,7 @@
+---
+# k3s pod and service ranges: set in inventory/group_vars (git-ignored), no defaults on purpose.
+k3s_pod_cidr: ""
+k3s_service_cidr: ""
+# Who may reach SSH and the k3s API. "any" = open inside the lab network (today's behaviour).
+ufw_ssh_from: any
+ufw_api_from: any

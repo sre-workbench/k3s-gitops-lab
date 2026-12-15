@@ -1,0 +1,4 @@
+---
+# Detect-only: package lists refresh daily, but updates are installed by hand (apt upgrade + reboot).
+apt_update_package_lists: true
+apt_unattended_upgrade_enabled: false

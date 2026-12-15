@@ -1,0 +1,20 @@
+---
+- name: Make sure the systemd-resolved drop-in directory exists
+  ansible.builtin.file:
+    path: /etc/systemd/resolved.conf.d
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Turn LLMNR off (closes the unneeded listener on port 5355)
+  ansible.builtin.copy:
+    dest: /etc/systemd/resolved.conf.d/10-hardening.conf
+    owner: root
+    group: root
+    mode: "0644"
+    content: |
+      # Managed by Ansible (role resolved_hardening) - local edits will be overwritten
+      [Resolve]
+      LLMNR=no
+  notify: Restart systemd-resolved

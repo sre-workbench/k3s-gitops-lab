@@ -1,0 +1,6 @@
+# Copy to terraform.tfvars (ignored by git) and fill in your own values.
+ip_cidr        = "192.0.2.20/24"
+gateway        = "192.0.2.1"
+dns_server     = "192.0.2.1"
+admin_user     = "admin"
+ssh_public_key = "ssh-ed25519 AAAA... comment"
