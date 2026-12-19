@@ -1,0 +1,58 @@
+# Default deny: no pod in this namespace may send or receive anything...
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-all
+spec:
+  podSelector: {}
+  policyTypes: ["Ingress", "Egress"]
+---
+# ...except podinfo, which accepts HTTP only from pods labelled as its clients...
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: podinfo-allow-clients
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: podinfo
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              podinfo-client: "true"
+      ports:
+        - protocol: TCP
+          port: 9898
+---
+# ...and those clients may only resolve DNS and call podinfo.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: clients-allow-podinfo-and-dns
+spec:
+  podSelector:
+    matchLabels:
+      podinfo-client: "true"
+  policyTypes: ["Egress"]
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: podinfo
+      ports:
+        - protocol: TCP
+          port: 9898
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
