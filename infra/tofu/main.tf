@@ -1,5 +1,7 @@
 # A throwaway test VM, cloned from the Debian cloud template, to prove the whole path works.
 resource "proxmox_virtual_environment_vm" "lab_test" {
+  count = var.enable_lab_test ? 1 : 0 # opt-in: the plan stays clean until a test VM is wanted
+
   name      = var.vm_name
   node_name = var.node_name
   vm_id     = var.vm_id

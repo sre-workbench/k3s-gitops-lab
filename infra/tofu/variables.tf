@@ -50,3 +50,9 @@ variable "ssh_public_key" {
   type        = string
   description = "Public key placed in the VM through cloud-init"
 }
+
+variable "enable_lab_test" {
+  description = "Create the lab_test VM. Off by default, so a plan shows no changes until a test VM is wanted on purpose."
+  type        = bool
+  default     = false
+}
